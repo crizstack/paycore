@@ -1,0 +1,9 @@
+.env
+.env.*
+*.db*
+*.class
+__pycache__/
+node_modules/
+public/app.js
+.deployhub/
+.DS_Store
