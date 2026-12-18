@@ -22,7 +22,7 @@ curl http://127.0.0.1:8081/status/pedido1
 
 ## Como funciona
 
-O servidor HTTP usa threads virtuais. O método sincronizado serializa as operações em memória. Reiniciar apaga os dados. Valores em centavos, sem integração bancária.
+O servidor HTTP usa threads virtuais. O método sincronizado serializa as operações e grava um snapshot local em payments.csv. Valores em centavos, sem integração bancária.
 
 ## Verificar
 
@@ -34,3 +34,9 @@ java -ea Test
 ## Próxima etapa
 
 Persistir chaves em PostgreSQL com restrição única, adicionar autenticação e entrega assíncrona de webhooks.
+
+## Conciliação e reinício
+
+Consulte `curl http://127.0.0.1:8081/summary` para obter quantidade, valor bruto, estornos e líquido em centavos. A cobrança de 2500 seguida de estorno deixa o líquido em zero. Reiniciar no mesmo diretório preserva tanto o estorno quanto a chave de idempotência.
+
+A cada mudança, o servidor grava um arquivo temporário e substitui o anterior atomicamente. Se a gravação falhar, responde 503 e desfaz a mudança em memória. Use um único processo por diretório. A reescrita integral serve a bases pequenas e não substitui um banco transacional.

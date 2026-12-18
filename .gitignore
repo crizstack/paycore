@@ -7,3 +7,5 @@ node_modules/
 public/app.js
 .deployhub/
 .DS_Store
+payments.csv
+paycore-*.tmp
